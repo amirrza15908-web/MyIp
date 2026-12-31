@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agpt.null-vip-13.workers.dev/sitemap.xml
