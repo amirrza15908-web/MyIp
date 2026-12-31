@@ -12,7 +12,8 @@
 <meta property="og:title" content="AGpt | چت هوش مصنوعی فارسی، ساخت تصویر و کدنویسی">
 <meta property="og:description" content="اپلیکیشن اندروید برای چت با هوش مصنوعی، ساخت تصویر و کمک در کدنویسی، به فارسی و انگلیسی.">
 <meta property="og:url" content="https://agpt.null-vip-13.workers.dev/">
-<meta name="theme-color" content="#f5f6f8">
+<meta property="og:image" content="https://agpt.null-vip-13.workers.dev/img/fox.jpg">
+<meta name="theme-color" content="#f6f7f9">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
 <script type="application/ld+json">
@@ -30,146 +31,285 @@
 }
 </script>
 <style>
-  :root { --bg:#f5f6f8; --card:#ffffff; --ink:#111827; --text:#374151; --muted:#6b7280; --line:#e5e7eb; --soft:#eef0f3; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: Vazirmatn, Tahoma, sans-serif; color:var(--ink); background:var(--bg); line-height:2; }
-  .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#0f1115; --text:#3b4150; --muted:#6b7280; --line:#e6e8ec; --soft:#eff1f4; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:Vazirmatn,Tahoma,sans-serif; color:var(--ink); background:var(--bg); line-height:2; overflow-x:hidden; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  svg { display:block; }
+
+  /* nav */
+  nav { position:sticky; top:0; z-index:20; background:rgba(246,247,249,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; text-decoration:none; }
+  .mark { width:36px; height:36px; border-radius:11px; background:var(--ink); display:grid; place-items:center; }
+  .mark svg { width:20px; height:20px; }
+  .links { display:flex; align-items:center; gap:24px; }
+  .links a.l { text-decoration:none; color:var(--muted); font-size:.95rem; }
+  .links a.l:hover { color:var(--ink); }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 28px; border-radius:16px; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:1rem; border:1px solid var(--ink); transition:background .18s, transform .18s; }
+  .btn:hover { background:#2a2f3a; transform:translateY(-1px); }
+  .btn svg { width:20px; height:20px; }
+  .btn.sm { padding:8px 18px; border-radius:12px; font-size:.92rem; }
+  .btn.ghost { background:transparent; color:var(--ink); border-color:#cfd3da; }
+  .btn.ghost:hover { background:#fff; }
 
   /* hero */
-  header { text-align:center; padding:72px 0 56px; }
-  .logo { width:84px; height:84px; margin:0 auto 20px; border-radius:24px; background:var(--ink); display:grid; place-items:center; }
-  .logo svg { width:44px; height:44px; }
-  h1 { margin:0; font-size:2.6rem; font-weight:800; letter-spacing:.5px; }
-  .tag { margin:6px 0 0; font-size:1.2rem; color:var(--text); font-weight:600; }
-  .intro { max-width:620px; margin:22px auto 32px; color:var(--muted); font-size:1.04rem; line-height:2.2; }
-  .btn { display:inline-flex; align-items:center; gap:10px; padding:15px 34px; border-radius:16px; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:1.05rem; transition:background .18s; }
-  .btn:hover { background:#374151; }
-  .btn svg { width:22px; height:22px; }
-  .handle { display:block; margin-top:12px; color:var(--muted); font-size:.95rem; direction:ltr; }
+  .hero { position:relative; padding:64px 0 24px; }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(520px 360px at 12% 18%, #e7eaee 0%, transparent 70%),
+      radial-gradient(560px 380px at 88% 70%, #e3e6eb 0%, transparent 70%),
+      radial-gradient(#d9dde3 1px, transparent 1.2px) 0 0/22px 22px;
+    -webkit-mask-image:linear-gradient(#000 60%, transparent); mask-image:linear-gradient(#000 60%, transparent); }
+  .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+  .badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:.88rem; color:var(--text); }
+  .dot { width:8px; height:8px; border-radius:50%; background:#22c55e; }
+  h1 { margin:18px 0 0; font-size:2.9rem; line-height:1.55; font-weight:800; letter-spacing:-.3px; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,#0f1115,#7b8190); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { margin:18px 0 28px; max-width:520px; color:var(--muted); font-size:1.08rem; line-height:2.2; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:12px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+  .chip { padding:4px 14px; border-radius:999px; background:var(--soft); color:var(--text); font-size:.88rem; }
+  .handle { margin-top:14px; color:var(--muted); font-size:.92rem; direction:ltr; text-align:right; }
 
-  /* features */
-  section { padding:24px 0 56px; }
-  .head { text-align:center; margin-bottom:32px; }
-  .head h2 { margin:0; font-size:1.7rem; font-weight:800; }
+  /* phones */
+  .stage { position:relative; height:560px; }
+  .phone { position:absolute; width:250px; border-radius:40px; background:#0f1115; padding:9px; border:1px solid #2a2f3a; }
+  .phone .scr { position:relative; border-radius:32px; overflow:hidden; background:#f5f6f8; aspect-ratio:540/1060; }
+  .phone .scr::before { content:""; position:absolute; top:9px; left:50%; width:62px; height:16px; margin-left:-31px; border-radius:9px; background:#0f1115; z-index:2; }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top; }
+  .p1 { right:6%; top:56px; transform:rotate(5deg); z-index:2; }
+  .p2 { left:0; top:0; transform:rotate(-6deg); }
+  .float1 { animation:fl 6s ease-in-out infinite; }
+  .float2 { animation:fl 7s ease-in-out -2s infinite; }
+  @keyframes fl { 50% { translate:0 -10px; } }
+
+  /* bento */
+  section { padding:72px 0 8px; }
+  .head { text-align:center; margin-bottom:36px; }
+  .eyebrow { display:inline-block; padding:4px 14px; border-radius:999px; background:var(--soft); color:var(--text); font-size:.85rem; margin-bottom:10px; }
+  .head h2 { margin:0; font-size:2.1rem; font-weight:800; line-height:1.6; }
   .head p { margin:6px 0 0; color:var(--muted); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
-  .f { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:26px 24px; transition:border-color .18s, transform .18s; }
-  .f:hover { border-color:#c7ccd4; transform:translateY(-2px); }
-  .ico { width:52px; height:52px; border-radius:16px; background:var(--soft); display:grid; place-items:center; margin-bottom:16px; }
-  .ico svg { width:26px; height:26px; stroke:var(--ink); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .f h3 { margin:0 0 4px; font-size:1.15rem; font-weight:700; }
-  .f p { margin:0; color:var(--muted); font-size:.97rem; line-height:2; }
+  .bento { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+  .t { position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:28px; padding:28px; transition:border-color .2s, transform .2s; }
+  .t:hover { border-color:#c9cdd5; transform:translateY(-3px); }
+  .s2 { grid-column:span 2; } .s3 { grid-column:span 3; } .s4 { grid-column:span 4; }
+  .ico { width:48px; height:48px; border-radius:15px; background:var(--soft); display:grid; place-items:center; margin-bottom:16px; }
+  .ico svg { width:24px; height:24px; stroke:var(--ink); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .t h3 { margin:0 0 4px; font-size:1.2rem; font-weight:800; }
+  .t p { margin:0; color:var(--muted); font-size:.96rem; line-height:2; max-width:420px; }
+  .dark { background:var(--ink); border-color:var(--ink); }
+  .dark h3 { color:#fff; } .dark p { color:#9aa1ae; }
+  .dark .ico { background:#232831; } .dark .ico svg { stroke:#fff; }
+  .dark:hover { border-color:#3a4150; }
+
+  .gen { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center; }
+  .gen .pic { aspect-ratio:1/1; max-height:260px; margin-inline-start:auto; border-radius:22px; overflow:hidden; border:1px solid var(--line); }
+  .gen .pic img { width:100%; height:100%; object-fit:cover; }
+  .bubbles { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+  .b { padding:8px 18px; border-radius:18px; font-size:.95rem; width:fit-content; }
+  .b.u { background:var(--ink); color:#fff; align-self:flex-start; border-bottom-right-radius:6px; }
+  .b.a { background:var(--soft); color:var(--ink); align-self:flex-end; border-bottom-left-radius:6px; direction:ltr; }
+  .code { margin-top:18px; background:var(--ink); color:#c7cdd8; border-radius:16px; padding:14px 16px; direction:ltr; text-align:left; font:500 .8rem/1.9 ui-monospace,Menlo,Consolas,monospace; }
+  .code b { color:#fff; font-weight:600; } .code i { color:#8b93a3; font-style:normal; }
+  .wave { display:flex; align-items:center; gap:5px; height:56px; margin-top:16px; }
+  .wave span { flex:1; max-width:7px; border-radius:4px; background:var(--ink); height:20%; animation:w 1.2s ease-in-out infinite; }
+  .wave span:nth-child(3n) { animation-delay:-.4s; } .wave span:nth-child(3n+1) { animation-delay:-.8s; } .wave span:nth-child(2n) { animation-duration:1.5s; }
+  @keyframes w { 50% { height:100%; } }
+  .search { margin-top:18px; display:flex; align-items:center; gap:10px; padding:11px 16px; border-radius:999px; background:var(--soft); color:var(--muted); font-size:.92rem; }
+  .search svg { width:18px; height:18px; stroke:var(--muted); fill:none; stroke-width:2; stroke-linecap:round; }
+  .rows { margin-top:12px; display:grid; gap:8px; }
+  .rows div { height:34px; border-radius:12px; background:var(--soft); }
+  .rows div:first-child { background:#e3e6ea; }
+  .club { display:flex; flex-direction:column; height:100%; }
+  .club img { width:100%; border-radius:18px; margin-top:20px; border:1px solid var(--line); }
+  .crown { position:absolute; left:-14px; bottom:-26px; width:190px; height:190px; stroke:#232831; fill:none; stroke-width:1.2; stroke-linejoin:round; }
+  .prem { position:relative; display:flex; align-items:center; gap:12px; margin-top:26px; padding:14px 18px; border-radius:18px; background:#1a1e26; border:1px solid #2a2f3a; color:#fff; max-width:340px; }
+  .prem svg { width:22px; height:22px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linejoin:round; }
+  .prem span { flex:1; font-weight:600; }
+  .prem b { font-weight:500; font-size:.85rem; padding:2px 12px; border-radius:999px; background:#232831; color:#9aa1ae; }
+  .swatches { display:flex; gap:10px; margin-top:20px; }
+  .sw { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); }
+  .modes { display:flex; gap:8px; margin-top:14px; }
+  .mode { flex:1; padding:6px 0; border-radius:12px; text-align:center; font-size:.88rem; border:1px solid var(--line); }
+  .mode.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .lock { display:flex; gap:8px; margin-top:20px; flex-wrap:wrap; }
+  .lock span { padding:5px 14px; border-radius:999px; background:var(--soft); font-size:.88rem; color:var(--text); }
 
   /* cta */
-  .cta { background:var(--ink); border-radius:28px; text-align:center; padding:48px 24px; margin-bottom:48px; }
-  .cta h2 { margin:0 0 8px; color:#fff; font-size:1.6rem; font-weight:800; }
-  .cta p { margin:0 0 24px; color:#9ca3af; }
-  .cta .btn { background:#fff; color:var(--ink); }
-  .cta .btn:hover { background:#e5e7eb; }
+  .cta { margin:72px 0 48px; background:var(--ink); border-radius:36px; text-align:center; padding:64px 24px; position:relative; overflow:hidden; }
+  .cta::before { content:""; position:absolute; inset:0; background:radial-gradient(#2a2f3a 1px, transparent 1.2px) 0 0/22px 22px; -webkit-mask-image:radial-gradient(circle at 50% 0%, #000, transparent 70%); mask-image:radial-gradient(circle at 50% 0%, #000, transparent 70%); }
+  .cta > * { position:relative; }
+  .cta h2 { margin:0 0 8px; color:#fff; font-size:2rem; font-weight:800; }
+  .cta p { margin:0 0 28px; color:#9aa1ae; }
+  .cta .btn { background:#fff; color:var(--ink); border-color:#fff; }
+  .cta .btn:hover { background:#e6e8ec; }
+  .cta .handle { text-align:center; color:#9aa1ae; }
+  footer { text-align:center; color:#9aa1ae; font-size:.85rem; padding:8px 0 48px; }
 
-  footer { text-align:center; color:#9ca3af; font-size:.85rem; padding-bottom:48px; }
-  @media (max-width:480px){ h1{font-size:2.1rem;} header{padding-top:52px;} }
+  .js .rv { opacity:0; transform:translateY(18px); transition:opacity .6s, transform .6s; }
+  .js .rv.in { opacity:1; transform:none; }
+
+  @media (max-width:860px) {
+    .hero-grid { grid-template-columns:1fr; }
+    .stage { height:500px; max-width:420px; margin:0 auto; width:100%; }
+    h1 { font-size:2.3rem; }
+    .links a.l { display:none; }
+    .s2, .s3, .s4 { grid-column:span 6; }
+    .gen { grid-template-columns:1fr; }
+    .head h2 { font-size:1.7rem; }
+  }
+  @media (max-width:420px) { .phone { width:210px; } .stage { height:440px; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
+<script>document.documentElement.classList.add('js')</script>
 
-  <header>
-    <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 12a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-9 8v-8h-1a4 4 0 0 1-4-4z"/>
-        <path d="M17 17h14M17 23h8"/>
-      </svg>
-    </div>
-    <h1>AGpt</h1>
-    <p class="tag">چت هوش مصنوعی، ساخت تصویر و کمک در کدنویسی</p>
-    <p class="intro">
-      AGpt یک اپلیکیشن اندروید برای گفتگوی ساده با هوش مصنوعی است. به فارسی یا انگلیسی سوال بپرس،
-      از روی توضیح متنی تصویر بساز و کدهایت را بررسی کن، همه در یک برنامه.
-    </p>
-    <a class="btn" href="https://rubika.ir/AGpt_ir" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-      عضویت در کانال روبیکا
+<nav>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-9 8v-8h-1a4 4 0 0 1-4-4z"/><path d="M17 17h14M17 23h8"/></svg></span>
+      AGpt
     </a>
-    <span class="handle">@AGpt_ir</span>
-  </header>
+    <div class="links">
+      <a class="l" href="#features">امکانات</a>
+      <a class="btn sm" href="https://rubika.ir/AGpt_ir" target="_blank" rel="noopener">کانال روبیکا</a>
+    </div>
+  </div>
+</nav>
 
-  <main>
-    <section>
-      <div class="head">
-        <h2>امکانات AGpt</h2>
-        <p>هر چیزی که برای کار روزانه با هوش مصنوعی لازم داری</p>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><i class="dot"></i> اپلیکیشن اندروید · فارسی و انگلیسی</span>
+      <h1>چت هوش مصنوعی فارسی،<br><em>ساخت تصویر و کدنویسی</em></h1>
+      <p class="lead">AGpt یک دستیار هوشمند در جیب توست. سوال بپرس، از روی توضیح متنی تصویر بساز و کدهایت را بررسی کن، همه در یک برنامه‌ی ساده.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://rubika.ir/AGpt_ir" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+          عضویت در کانال روبیکا
+        </a>
+        <a class="btn ghost" href="#features">دیدن امکانات</a>
       </div>
-      <div class="grid">
+      <div class="handle">@AGpt_ir</div>
+      <div class="chips"><span class="chip">چت فارسی و انگلیسی</span><span class="chip">ساخت تصویر</span><span class="chip">حالت کدنویسی</span><span class="chip">باشگاه سکه</span></div>
+    </div>
 
-        <article class="f">
+    <div class="stage" aria-hidden="true">
+      <div class="phone p2 float2"><div class="scr"><img src="/img/image.jpg" alt="" loading="eager"></div></div>
+      <div class="phone p1 float1"><div class="scr"><img src="/img/chat.jpg" alt="" loading="eager"></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">امکانات</span>
+        <h2>هر چیزی که از یک دستیار هوشمند می‌خواهی</h2>
+        <p>ساده، سریع و به زبان خودت</p>
+      </div>
+
+      <div class="bento">
+
+        <article class="t s4 rv">
+          <div class="gen">
+            <div>
+              <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg></div>
+              <h3>ساخت تصویر با هوش مصنوعی</h3>
+              <p>موضوع را بنویس و تصویرش را ببین. هر تصویر را با یک لمس در گوشی ذخیره کن.</p>
+            </div>
+            <div class="pic"><img src="/img/fox.jpg" alt="نمونه تصویر ساخته‌شده با AGpt" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="t s2 rv">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-4.5A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg></div>
           <h3>چت فارسی و انگلیسی</h3>
-          <p>هر سوالی داری به زبان خودت بپرس و جواب روان بگیر. بین فارسی و انگلیسی راحت جابه‌جا شو.</p>
+          <p>به هر زبانی بنویس، همان زبان جواب بگیر.</p>
+          <div class="bubbles"><span class="b u">سلام، خوبی؟</span><span class="b a">Hi! How can I help you today?</span></div>
         </article>
 
-        <article class="f">
+        <article class="t s2 rv">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div>
           <h3>حالت کدنویسی</h3>
-          <p>برای نوشتن، بررسی و رفع خطای کد یک بخش جدا دارد تا جواب‌ها دقیق‌تر و مرتب‌تر باشند.</p>
+          <p>نوشتن و رفع خطای کد، با جواب‌های مرتب.</p>
+          <div class="code"><i>// mode: coding</i><br><b>fun</b> hello() = <b>"AGpt"</b></div>
         </article>
 
-        <article class="f">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg></div>
-          <h3>ساخت تصویر با هوش مصنوعی</h3>
-          <p>موضوع را بنویس و چند ثانیه بعد تصویرش را ببین. هر تصویر را مستقیم در گوشی ذخیره کن.</p>
-        </article>
-
-        <article class="f">
+        <article class="t s2 rv">
           <div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
           <h3>ورودی صوتی</h3>
-          <p>به‌جای تایپ، با میکروفون حرف بزن. برای وقتی دست‌هایت درگیر است یا حوصله‌ی نوشتن نداری.</p>
+          <p>به‌جای تایپ، با میکروفون حرف بزن.</p>
+          <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         </article>
 
-        <article class="f">
+        <article class="t s2 rv">
           <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-          <h3>تاریخچه و جستجو در گفتگوها</h3>
-          <p>گفتگوهایت دسته‌بندی‌شده می‌ماند. هر مطلبی را در لحظه با جستجو پیدا کن.</p>
+          <h3>تاریخچه و جستجو</h3>
+          <p>گفتگوهایت مرتب می‌ماند و پیدا کردنشان آسان است.</p>
+          <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>جستجو در گفتگوها…</div>
+          <div class="rows"><div></div><div></div></div>
         </article>
 
-        <article class="f">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></div>
-          <h3>باشگاه AGpt و سکه</h3>
-          <p>با جایزه‌ی روزانه سکه جمع کن و با دعوت دوستانت سکه‌ی بیشتری بگیر. از سکه‌ها در برنامه استفاده کن.</p>
+        <article class="t s3 rv">
+          <div class="club">
+            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></div>
+            <h3>باشگاه AGpt و سکه</h3>
+            <p>با جایزه‌ی روزانه سکه جمع کن و با دعوت دوستانت سکه‌ی بیشتری بگیر.</p>
+            <img src="/img/club.jpg" alt="باشگاه AGpt و موجودی سکه" loading="lazy">
+          </div>
         </article>
 
-        <article class="f">
+        <article class="t s3 dark rv">
+          <svg class="crown" viewBox="0 0 24 24"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>
           <div class="ico"><svg viewBox="0 0 24 24"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></div>
           <h3>نسخه‌ی پرمیوم</h3>
-          <p>برای استفاده‌ی بیشتر و بدون محدودیت، اشتراک پرمیوم را فعال کن.</p>
+          <p>برای استفاده‌ی بیشتر، اشتراک پرمیوم را فعال کن و از امکانات کامل AGpt لذت ببر.</p>
+          <div class="prem"><svg viewBox="0 0 24 24"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg><span>Premium</span><b>Active</b></div>
         </article>
 
-        <article class="f">
+        <article class="t s3 rv">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-1-.8-1.4-.8-2.4 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div>
           <h3>ظاهر دلخواه</h3>
-          <p>تم روشن یا تیره و رنگ تأکید را خودت انتخاب کن. زبان برنامه هم قابل تغییر است.</p>
+          <p>رنگ تأکید و ظاهر برنامه را خودت انتخاب کن. زبان برنامه هم قابل تغییر است.</p>
+          <div class="swatches"><i class="sw" style="background:#0f1115"></i><i class="sw" style="background:#6b7280"></i><i class="sw" style="background:#3b82f6"></i><i class="sw" style="background:#22c55e"></i><i class="sw" style="background:#f59e0b"></i></div>
         </article>
 
-        <article class="f">
+        <article class="t s3 rv">
           <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <h3>حساب شخصی و حریم خصوصی</h3>
+          <h3>حساب شخصی</h3>
           <p>با ایمیل وارد شو، رمزت را هر زمان خواستی عوض کن و هر وقت لازم شد همه‌ی گفتگوها را پاک کن.</p>
+          <div class="lock"><span>ورود با ایمیل</span><span>تغییر رمز</span><span>حذف گفتگوها</span></div>
         </article>
 
       </div>
-    </section>
 
-    <div class="cta">
-      <h2>آماده‌ای شروع کنی؟</h2>
-      <p>اخبار، آخرین نسخه و پشتیبانی AGpt در کانال رسمی روبیکا.</p>
-      <a class="btn" href="https://rubika.ir/AGpt_ir" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-        رفتن به کانال @AGpt_ir
-      </a>
+      <div class="cta rv">
+        <h2>آماده‌ای شروع کنی؟</h2>
+        <p>اخبار، آخرین نسخه و پشتیبانی AGpt در کانال رسمی روبیکا.</p>
+        <a class="btn" href="https://rubika.ir/AGpt_ir" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+          رفتن به کانال @AGpt_ir
+        </a>
+      </div>
     </div>
-  </main>
+  </section>
+</main>
 
-  <footer>© AGpt · کانال رسمی: @AGpt_ir</footer>
-</div>
+<footer>© AGpt · کانال رسمی: @AGpt_ir</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
