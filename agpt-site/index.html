@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="j_X7GjFh3HXyYcnKyhDeN14Rb8fbjCAfZWJLJp1xq7w" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGpt | چت با هوش مصنوعی فارسی و انگلیسی برای اندروید</title>
-<meta name="description" content="AGpt اپلیکیشن اندروید برای گفتگو با هوش مصنوعی به زبان فارسی و انگلیسی. کانال رسمی در روبیکا: @AGpt_ir">
-<meta name="keywords" content="AGpt, ای‌جی‌پی‌تی, چت هوش مصنوعی فارسی, هوش مصنوعی اندروید, چت جی‌پی‌تی فارسی">
+<title>AGpt | چت هوش مصنوعی فارسی، ساخت تصویر و کدنویسی در اندروید</title>
+<meta name="description" content="AGpt اپلیکیشن اندروید برای چت با هوش مصنوعی به فارسی و انگلیسی، ساخت تصویر از روی توضیح متنی، کمک در کدنویسی، جایزه روزانه و دعوت دوستان. کانال رسمی در روبیکا: @AGpt_ir">
+<meta name="keywords" content="AGpt, ای‌جی‌پی‌تی, چت هوش مصنوعی فارسی, ساخت عکس با هوش مصنوعی, هوش مصنوعی اندروید, کمک کدنویسی با هوش مصنوعی">
 <link rel="canonical" href="https://agpt.null-vip-13.workers.dev/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AGpt | چت با هوش مصنوعی فارسی و انگلیسی">
-<meta property="og:description" content="اپلیکیشن اندروید برای گفتگو با هوش مصنوعی به فارسی و انگلیسی.">
+<meta property="og:title" content="AGpt | چت هوش مصنوعی فارسی، ساخت تصویر و کدنویسی">
+<meta property="og:description" content="اپلیکیشن اندروید برای چت با هوش مصنوعی، ساخت تصویر و کمک در کدنویسی، به فارسی و انگلیسی.">
 <meta property="og:url" content="https://agpt.null-vip-13.workers.dev/">
 <meta name="theme-color" content="#f5f6f8">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -24,79 +24,152 @@
   "operatingSystem": "ANDROID",
   "applicationCategory": "CommunicationApplication",
   "inLanguage": ["fa", "en"],
-  "description": "اپلیکیشن اندروید برای گفتگو با هوش مصنوعی به زبان فارسی و انگلیسی.",
+  "description": "اپلیکیشن اندروید برای چت با هوش مصنوعی، ساخت تصویر و کمک در کدنویسی به زبان فارسی و انگلیسی.",
   "url": "https://agpt.null-vip-13.workers.dev/",
   "sameAs": ["https://rubika.ir/AGpt_ir"]
 }
 </script>
 <style>
-  :root { --bg:#f5f6f8; --card:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb; }
+  :root { --bg:#f5f6f8; --card:#ffffff; --ink:#111827; --text:#374151; --muted:#6b7280; --line:#e5e7eb; --soft:#eef0f3; }
   * { box-sizing: border-box; }
-  html, body { height:100%; }
-  body {
-    margin:0; font-family: Vazirmatn, Tahoma, sans-serif; color:var(--ink); line-height:2;
-    background:
-      radial-gradient(600px 400px at 85% -5%, #e9ebef 0%, transparent 70%),
-      radial-gradient(500px 380px at 5% 105%, #e4e7ec 0%, transparent 70%),
-      var(--bg);
-    display:flex; align-items:center; justify-content:center; padding:24px;
-  }
-  .card {
-    width:100%; max-width:560px; background:var(--card); border:1px solid var(--line);
-    border-radius:28px; padding:48px 36px 36px; text-align:center;
-    box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 24px 60px -20px rgba(17,24,39,.14);
-  }
-  .logo {
-    width:88px; height:88px; margin:0 auto 20px; border-radius:24px;
-    background:linear-gradient(145deg,#374151,#111827); display:grid; place-items:center;
-    box-shadow: 0 14px 30px -10px rgba(17,24,39,.5);
-  }
-  .logo svg { width:46px; height:46px; }
-  h1 { margin:0; font-size:2.4rem; font-weight:800; letter-spacing:.5px; }
-  .tag { margin:4px 0 0; color:var(--muted); font-size:1.02rem; }
-  .divider { height:1px; background:var(--line); margin:28px auto; width:70%; }
-  .intro { margin:0 0 30px; color:#374151; font-size:1.04rem; line-height:2.2; }
-  .btn {
-    display:inline-flex; align-items:center; gap:10px; padding:15px 34px; border-radius:16px;
-    background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:1.05rem;
-    box-shadow: 0 12px 26px -10px rgba(17,24,39,.55); transition: transform .18s, box-shadow .18s;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -10px rgba(17,24,39,.6); }
+  body { margin:0; font-family: Vazirmatn, Tahoma, sans-serif; color:var(--ink); background:var(--bg); line-height:2; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+
+  /* hero */
+  header { text-align:center; padding:72px 0 56px; }
+  .logo { width:84px; height:84px; margin:0 auto 20px; border-radius:24px; background:var(--ink); display:grid; place-items:center; }
+  .logo svg { width:44px; height:44px; }
+  h1 { margin:0; font-size:2.6rem; font-weight:800; letter-spacing:.5px; }
+  .tag { margin:6px 0 0; font-size:1.2rem; color:var(--text); font-weight:600; }
+  .intro { max-width:620px; margin:22px auto 32px; color:var(--muted); font-size:1.04rem; line-height:2.2; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:15px 34px; border-radius:16px; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:1.05rem; transition:background .18s; }
+  .btn:hover { background:#374151; }
   .btn svg { width:22px; height:22px; }
-  .handle { display:block; margin-top:14px; color:var(--muted); font-size:.95rem; direction:ltr; letter-spacing:.3px; }
-  footer { margin-top:30px; color:#9ca3af; font-size:.85rem; }
-  @media (max-width:480px){ .card{ padding:40px 22px 30px; border-radius:24px; } h1{font-size:2rem;} }
+  .handle { display:block; margin-top:12px; color:var(--muted); font-size:.95rem; direction:ltr; }
+
+  /* features */
+  section { padding:24px 0 56px; }
+  .head { text-align:center; margin-bottom:32px; }
+  .head h2 { margin:0; font-size:1.7rem; font-weight:800; }
+  .head p { margin:6px 0 0; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .f { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:26px 24px; transition:border-color .18s, transform .18s; }
+  .f:hover { border-color:#c7ccd4; transform:translateY(-2px); }
+  .ico { width:52px; height:52px; border-radius:16px; background:var(--soft); display:grid; place-items:center; margin-bottom:16px; }
+  .ico svg { width:26px; height:26px; stroke:var(--ink); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .f h3 { margin:0 0 4px; font-size:1.15rem; font-weight:700; }
+  .f p { margin:0; color:var(--muted); font-size:.97rem; line-height:2; }
+
+  /* cta */
+  .cta { background:var(--ink); border-radius:28px; text-align:center; padding:48px 24px; margin-bottom:48px; }
+  .cta h2 { margin:0 0 8px; color:#fff; font-size:1.6rem; font-weight:800; }
+  .cta p { margin:0 0 24px; color:#9ca3af; }
+  .cta .btn { background:#fff; color:var(--ink); }
+  .cta .btn:hover { background:#e5e7eb; }
+
+  footer { text-align:center; color:#9ca3af; font-size:.85rem; padding-bottom:48px; }
+  @media (max-width:480px){ h1{font-size:2.1rem;} header{padding-top:52px;} }
 </style>
 </head>
 <body>
-  <main class="card">
+<div class="wrap">
+
+  <header>
     <div class="logo" aria-hidden="true">
       <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <path d="M8 12a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-9 8v-8h-1a4 4 0 0 1-4-4z"/>
-        <path d="M17 17h14M17 23h8" />
+        <path d="M17 17h14M17 23h8"/>
       </svg>
     </div>
-
     <h1>AGpt</h1>
-    <p class="tag">دستیار هوش مصنوعی فارسی و انگلیسی</p>
-
-    <div class="divider"></div>
-
+    <p class="tag">چت هوش مصنوعی، ساخت تصویر و کمک در کدنویسی</p>
     <p class="intro">
-      AGpt یک اپلیکیشن اندروید برای گفتگوی ساده با هوش مصنوعی است.
-      به زبان فارسی یا انگلیسی سوال بپرس، متن بنویس و جواب بگیر،
-      بدون اینکه برای هر کاری سراغ چند برنامه‌ی مختلف بروی.
+      AGpt یک اپلیکیشن اندروید برای گفتگوی ساده با هوش مصنوعی است. به فارسی یا انگلیسی سوال بپرس،
+      از روی توضیح متنی تصویر بساز و کدهایت را بررسی کن، همه در یک برنامه.
     </p>
-
     <a class="btn" href="https://rubika.ir/AGpt_ir" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
       عضویت در کانال روبیکا
     </a>
     <span class="handle">@AGpt_ir</span>
+  </header>
 
-    <footer>© AGpt</footer>
+  <main>
+    <section>
+      <div class="head">
+        <h2>امکانات AGpt</h2>
+        <p>هر چیزی که برای کار روزانه با هوش مصنوعی لازم داری</p>
+      </div>
+      <div class="grid">
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-4.5A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg></div>
+          <h3>چت فارسی و انگلیسی</h3>
+          <p>هر سوالی داری به زبان خودت بپرس و جواب روان بگیر. بین فارسی و انگلیسی راحت جابه‌جا شو.</p>
+        </article>
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div>
+          <h3>حالت کدنویسی</h3>
+          <p>برای نوشتن، بررسی و رفع خطای کد یک بخش جدا دارد تا جواب‌ها دقیق‌تر و مرتب‌تر باشند.</p>
+        </article>
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg></div>
+          <h3>ساخت تصویر با هوش مصنوعی</h3>
+          <p>موضوع را بنویس و چند ثانیه بعد تصویرش را ببین. هر تصویر را مستقیم در گوشی ذخیره کن.</p>
+        </article>
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h3>ورودی صوتی</h3>
+          <p>به‌جای تایپ، با میکروفون حرف بزن. برای وقتی دست‌هایت درگیر است یا حوصله‌ی نوشتن نداری.</p>
+        </article>
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>تاریخچه و جستجو در گفتگوها</h3>
+          <p>گفتگوهایت دسته‌بندی‌شده می‌ماند. هر مطلبی را در لحظه با جستجو پیدا کن.</p>
+        </article>
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></div>
+          <h3>باشگاه AGpt و سکه</h3>
+          <p>با جایزه‌ی روزانه سکه جمع کن و با دعوت دوستانت سکه‌ی بیشتری بگیر. از سکه‌ها در برنامه استفاده کن.</p>
+        </article>
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></div>
+          <h3>نسخه‌ی پرمیوم</h3>
+          <p>برای استفاده‌ی بیشتر و بدون محدودیت، اشتراک پرمیوم را فعال کن.</p>
+        </article>
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-1-.8-1.4-.8-2.4 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div>
+          <h3>ظاهر دلخواه</h3>
+          <p>تم روشن یا تیره و رنگ تأکید را خودت انتخاب کن. زبان برنامه هم قابل تغییر است.</p>
+        </article>
+
+        <article class="f">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>حساب شخصی و حریم خصوصی</h3>
+          <p>با ایمیل وارد شو، رمزت را هر زمان خواستی عوض کن و هر وقت لازم شد همه‌ی گفتگوها را پاک کن.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="cta">
+      <h2>آماده‌ای شروع کنی؟</h2>
+      <p>اخبار، آخرین نسخه و پشتیبانی AGpt در کانال رسمی روبیکا.</p>
+      <a class="btn" href="https://rubika.ir/AGpt_ir" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+        رفتن به کانال @AGpt_ir
+      </a>
+    </div>
   </main>
+
+  <footer>© AGpt · کانال رسمی: @AGpt_ir</footer>
+</div>
 </body>
 </html>
